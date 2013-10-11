@@ -24,8 +24,14 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
     <add method="format" format="" parameter="">
       <parameters/>
     </add>
-### From Regex
-    <add method="fromregex" pattern="" />
+### From Regex ([Regular Expressions - Named Groups](http://www.regular-expressions.info/named.html))
+    <add method="fromregex" pattern=""><!-- where pattern contains named groups that match fields -->
+      <fields>
+        <add name="" type="" .../>
+        <add name="" type="" .../>
+        ...
+      </fields>
+    </add>
 ### From XML
     <add method="fromxml" />
 ### Get Hash Code
