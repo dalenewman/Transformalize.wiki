@@ -5,6 +5,7 @@
 ### Convert
     <add method="convert" to="" />
 ### Expression
+    <!-- expression using [NCalc](https://ncalc.codeplex.com/) library
     <add method="expression" expression="">
       <parameters/>
     </add>
