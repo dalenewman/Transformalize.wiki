@@ -11,7 +11,7 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
     <add method="expression" expression="">
       <parameters/>
     </add>
-### Distance
+### Distance ([GeoCoordinate.GetDistanceTo](http://msdn.microsoft.com/en-us/library/system.device.location.geocoordinate.getdistanceto.aspx))
     <add method="distance">
       <parameters>
         <add field="1"/> <!-- where 1 is from latitude -->
