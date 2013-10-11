@@ -1,13 +1,14 @@
 Transforms usually corresponds to a .NET framework method.  The method attribute is required.  When the method needs parameters, set a single parameter with the parameter _attribute_ (e.g. `parameter="field"`), set all parameters with an asterisk (e.g. `parameter="*"`), and set specific parameters with the parameters element (e.g. `<parameters><add field="p1"/><add field="p2"/></parameters>`).
 
 ### Concat ([String.Concat](http://msdn.microsoft.com/en-us/library/system.string.concat.aspx))
+    <!-- Concatenates all the parameters together into a single output -->
     <add method="concat" parameter="">
       <parameters/>
     </add>
 ### Convert ([System.Convert](http://msdn.microsoft.com/en-us/library/system.convert.aspx))
-    <add method="convert" to="" />
+    <add method="convert" to="t" /><!-- where t is datetime, int, double, etc. -->
 ### Expression ([NCalc](https://ncalc.codeplex.com/))
-    <!-- expression using NCalc library -->
+    <!-- expression using NCalc expression library -->
     <add method="expression" expression="">
       <parameters/>
     </add>
@@ -48,13 +49,17 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
         ...
       </fields>
     </add>
-### Get Hash Code
+### Get Hash Code ([Object.GetHashCode](http://msdn.microsoft.com/en-us/library/system.object.gethashcode.aspx))
+    <!-- produces a mostly unique int32 value for a given object -->
     <add method="gethashcode" />
-### Insert
+### Insert ([StringBuilder.Insert](http://msdn.microsoft.com/en-us/library/system.text.stringbuilder.aspx))
     <add method="insert" index="" value="" />
-### Javascript
+### Javascript ([Javascript.NET](https://javascriptdotnet.codeplex.com/))
+    <!-- runs javascript with Javascript.NET library -->
     <add method="javascript" script="" parameter="">
-      <scripts/>
+      <scripts>
+        <add name="n"/><!-- where n is defined in process `<scripts/>` element.
+      </scripts>
       <parameters/>
     </add>
 ### Join
