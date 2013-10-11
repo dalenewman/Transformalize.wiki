@@ -24,6 +24,14 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
     <add method="format" format="" parameter="">
       <parameters/>
     </add>
+### From JSON ([What is JSON?](http://www.w3schools.com/json/))
+    <add method="fromjson">
+      <fields>
+        <add name="" type="" .../>
+        <add name="" type="" .../>
+        ...
+      </fields>
+    </add>
 ### From Regex ([Regular Expressions - Named Groups](http://www.regular-expressions.info/named.html))
     <add method="fromregex" pattern=""><!-- where pattern contains named groups that match fields -->
       <fields>
