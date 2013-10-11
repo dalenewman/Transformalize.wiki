@@ -33,7 +33,13 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
       </fields>
     </add>
 ### From XML
-    <add method="fromxml" />
+    <add method="fromxml" >
+      <fields>
+        <add name="x" type="" .../><!-- where x or @x matches element name or attribute name -->
+        <add name="" type="" .../>
+        ...
+      </fields>
+    </add>
 ### Get Hash Code
     <add method="gethashcode" />
 ### Insert
