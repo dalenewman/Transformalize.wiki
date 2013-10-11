@@ -12,7 +12,7 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
       <parameters/>
     </add>
 ### Distance ([GeoCoordinate.GetDistanceTo](http://msdn.microsoft.com/en-us/library/system.device.location.geocoordinate.getdistanceto.aspx))
-    <add method="distance">
+    <add method="distance" units="x"><!-- where x is [meters], miles, or kilometers -->
       <parameters>
         <add field="1"/> <!-- where 1 is from latitude -->
         <add field="2"/> <!-- where 2 is from longitude -->
