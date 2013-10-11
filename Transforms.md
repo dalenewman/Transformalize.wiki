@@ -2,13 +2,20 @@
     <add method="concat">
       <parameters/>
     </add>
-
 ### Convert
     <add method="convert" to="" />
-
 ### Expression
     <add method="expression" expression="">
       <parameters/>
+    </add>
+### Distance
+    <add method="distance">
+      <parametes>
+        <add field="1"/> <!-- where 1 is from latitude -->
+        <add field="2"/> <!-- where 2 is from longitude -->
+        <add field="3"/> <!-- where 3 is to latitude -->
+        <add field="4"/> <!-- where 4 is to longitude -->
+      </parameters>
     </add>
 ### Format
     <add method="format" format="" parameter="">
