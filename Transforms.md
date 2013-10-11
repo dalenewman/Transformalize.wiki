@@ -10,7 +10,7 @@
     </add>
 ### Distance
     <add method="distance">
-      <parametes>
+      <parameters>
         <add field="1"/> <!-- where 1 is from latitude -->
         <add field="2"/> <!-- where 2 is from longitude -->
         <add field="3"/> <!-- where 3 is to latitude -->
