@@ -18,7 +18,7 @@
         <add field="4"/> <!-- where 4 is to longitude -->
       </parameters>
     </add>
-### Format
+### Format ([String.Format()](http://msdn.microsoft.com/en-us/library/system.string.format.aspx))
     <add method="format" format="" parameter="">
       <parameters/>
     </add>
