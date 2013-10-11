@@ -4,8 +4,8 @@
     </add>
 ### Convert
     <add method="convert" to="" />
-### Expression
-    <!-- expression using [NCalc](https://ncalc.codeplex.com/) library
+### Expression ([NCalc](https://ncalc.codeplex.com/))
+    <!-- expression using NCalc library -->
     <add method="expression" expression="">
       <parameters/>
     </add>
