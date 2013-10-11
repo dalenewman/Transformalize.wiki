@@ -6,9 +6,6 @@
 ### Convert
     <add method="convert" to="" />
 
-### ToString
-    <add method="tostring" format="" />
-
 ### Expression
     <add method="expression" expression="">
       <parameters/>
@@ -65,6 +62,8 @@
     <add method="tolocaltime" />
 ### To Lower
     <add method="tolower" />
+### ToString
+    <add method="tostring" format="" />
 ### To Upper
     <add method="toupper" />
 ### Trim
