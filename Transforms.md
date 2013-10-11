@@ -58,12 +58,13 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
     <!-- runs javascript with Javascript.NET library -->
     <add method="javascript" script="" parameter="">
       <scripts>
-        <add name="n"/><!-- where n is defined in process `<scripts/>` element.
+        <add name="n"/><!-- where n is defined in process <scripts/> element. -->
       </scripts>
       <parameters/>
     </add>
-### Join
-    <add method="join" separator="">
+### Join ([String.Join](http://msdn.microsoft.com/en-us/library/System.String.Join.aspx))
+    <!-- similar to concat method, except puts a separator in between each input -->
+    <add method="join" separator="s" parameter=""><!-- where s is any text you want in between each parameter -->
       <parameters/>
     </add>
 ### Left
