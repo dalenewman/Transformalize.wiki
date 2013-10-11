@@ -4,7 +4,7 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
     <add method="concat" parameter="">
       <parameters/>
     </add>
-### Convert ([System.Convert](http://msdn.microsoft.com/en-us/library/system.convert.aspx)
+### Convert ([System.Convert](http://msdn.microsoft.com/en-us/library/system.convert.aspx))
     <add method="convert" to="" />
 ### Expression ([NCalc](https://ncalc.codeplex.com/))
     <!-- expression using NCalc library -->
