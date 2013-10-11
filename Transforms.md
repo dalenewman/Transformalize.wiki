@@ -1,6 +1,6 @@
 Transforms usually corresponds to a .NET framework method.  The method attribute is required.  When the method needs parameters, set a single parameter with the parameter _attribute_ (e.g. `parameter="field"`), set all parameters with an asterisk (e.g. `parameter="*"`), and set specific parameters with the parameters element (e.g. `<parameters><add field="p1"/><add field="p2"/></parameters>`).
 
-### Concat
+### Concat ([String.Concat](http://msdn.microsoft.com/en-us/library/system.string.concat.aspx))
     <add method="concat" parameter="">
       <parameters/>
     </add>
