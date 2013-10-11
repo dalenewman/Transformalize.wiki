@@ -2,10 +2,13 @@
     <add method="concat">
       <parameters/>
     </add>
+
 ### Convert
     <add method="convert" to="" />
-### Date Format
-    <add method="dateformat" format="" />
+
+### ToString
+    <add method="tostring" format="" />
+
 ### Expression
     <add method="expression" expression="">
       <parameters/>
