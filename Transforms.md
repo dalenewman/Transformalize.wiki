@@ -1,21 +1,24 @@
 Transforms usually corresponds to a .NET framework method.  The method attribute is required.  When the method needs parameters, set a single parameter with the parameter _attribute_ (e.g. `parameter="field"`), set all parameters with an asterisk (e.g. `parameter="*"`), and set specific parameters with the parameters element (e.g. `<parameters><add field="p1"/><add field="p2"/></parameters>`).
 
 ### Concat
-{"name":"Concat Transform", "description":"Concatenates all the parameters together into a single output"}
+`{"name":"Concat", "description":"Concatenates input parameters to single output"}`
 
     <add method="concat">
       <parameters>
         <add field="name"/>
+        <add name="space" value=" "/>
         <add field="description"/>
       </parameters>
     </add>
 
-{"output":"Concat Transform Concatenates parameters together"}
+`{"output":"Concat Concatenates input parameters to single output"}`
 
 ### Convert
-{"name":"Convert", "desc":"Converts input to a specified datatype.", "input":"10"}
+`{"name":"Convert", "desc":"Converts input to a specified datatype.", "input":"10"}`
+
     <add method="convert" to="int32" />
-{"output":10}
+
+`{"output":10}`
 
 ### Expression ([NCalc](https://ncalc.codeplex.com/))
     <!-- expression using NCalc expression library -->
