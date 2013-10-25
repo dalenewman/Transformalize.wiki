@@ -32,7 +32,7 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
 
 `{"output":8}`
 
-See ([NCalc](https://ncalc.codeplex.com/)) for expression syntax.
+See [NCalc](https://ncalc.codeplex.com/) for expression syntax.
 
 ### Distance
 
@@ -53,7 +53,7 @@ See ([NCalc](https://ncalc.codeplex.com/)) for expression syntax.
 
 ### Format
 
-`{"name":"Format", "desc":"Compose a string with place-holders.", "first":"John", "last":"Doe"}`
+`{"name":"Format", "desc":"Compose a string with smart place-holders.", "first":"John", "last":"Doe"}`
 
     <add method="format" format="The full name is {0} {1}.">
       <parameters>
@@ -63,6 +63,8 @@ See ([NCalc](https://ncalc.codeplex.com/)) for expression syntax.
     </add>
 
 `{"output":"The full name is John Doe."}`
+
+See [Composite Formatting](http://msdn.microsoft.com/en-us/library/txafckwd.aspx) for format syntax.
 
 ### From JSON ([What is JSON?](http://www.w3schools.com/json/))
     <add method="fromjson">
