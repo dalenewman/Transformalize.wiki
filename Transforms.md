@@ -47,10 +47,6 @@ See ([NCalc](https://ncalc.codeplex.com/)) for expression syntax.
          from-long="long"
          to-lat="28.419385"
          to-long="-81.581234">
-      <parameters>
-        <add field="lat"/>
-        <add field="long"/>
-      </parameters>
     </add>
 
 `{"output":985.32863773508757}`
