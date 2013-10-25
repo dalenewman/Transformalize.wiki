@@ -1,13 +1,3 @@
-Start with an XML configuration file.
+Put getting started here.
 
-<?xml version="1.0" encoding="utf-8" ?>
-<process>
-<providers>
-<add name="sqlserver" type="System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"/>
-</providers>
-<connections>
-<add name="input" />
-<add name="output" />
-</connections>
-</process>
-
+In the meantime, see [CodeProject Article](http://www.codeproject.com/Articles/658971/Transformalizing-NorthWind).
