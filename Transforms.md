@@ -51,10 +51,19 @@ See ([NCalc](https://ncalc.codeplex.com/)) for expression syntax.
 
 `{"output":985.32863773508757}`
 
-### Format ([String.Format](http://msdn.microsoft.com/en-us/library/system.string.format.aspx))
-    <add method="format" format="" parameter="">
-      <parameters/>
+### Format
+
+`{"name":"Format", "desc":"Compose a string with place-holders.", "first":"John", "last":"Doe"}`
+
+    <add method="format" format="The full name is {0} {1}.">
+      <parameters>
+        <add field="first"/>
+        <add field="last"/>
+      </parameters>
     </add>
+
+`{"output":"The full name is John Doe."}`
+
 ### From JSON ([What is JSON?](http://www.w3schools.com/json/))
     <add method="fromjson">
       <fields>
