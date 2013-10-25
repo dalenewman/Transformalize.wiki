@@ -20,11 +20,20 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
 
 `{"output":10}`
 
-### Expression ([NCalc](https://ncalc.codeplex.com/))
-    <!-- expression using NCalc expression library -->
-    <add method="expression" expression="">
-      <parameters/>
+### Expression
+`{"name":"Expression", "desc":"Runs expressions using NCalc library", "x":2, "y":5}`
+
+    <add method="expression" expression="x+y">
+      <parameters>
+        <add field="x"/>
+        <add field="y"/>
+      </parameters>
     </add>
+
+`{"output":8}`
+
+See ([NCalc](https://ncalc.codeplex.com/)) for expression syntax.
+
 ### Distance ([GeoCoordinate.GetDistanceTo](http://msdn.microsoft.com/en-us/library/system.device.location.geocoordinate.getdistanceto.aspx))
     <add method="distance" units="x"><!-- where x is [meters], miles, or kilometers -->
       <parameters>
