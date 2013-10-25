@@ -72,6 +72,7 @@ See [Composite Formatting](http://msdn.microsoft.com/en-us/library/txafckwd.aspx
         ...
       </fields>
     </add>
+
 ### From Regex ([Regular Expressions - Named Groups](http://www.regular-expressions.info/named.html))
     <add method="fromregex" pattern=""><!-- where pattern contains named groups that match fields -->
       <fields>
@@ -80,14 +81,37 @@ See [Composite Formatting](http://msdn.microsoft.com/en-us/library/txafckwd.aspx
         ...
       </fields>
     </add>
-### From XML ([What is XML?](http://www.w3schools.com/xml/))
+
+### From XML
+
+If xml is:
+`<order><id>1</id><total>7.25</total><lines><line product="1"/><line product="2"/></lines></order>`
+
+`{"name":"FromXml","desc":"Reads XML from elements or attributes","input":xml}`
+
     <add method="fromxml" >
       <fields>
-        <add name="x" type="" .../><!-- where x or @x matches element name or attribute name -->
-        <add name="" type="" .../>
-        ...
+        <add name="id" type="int32" />
+        <add name="total" type="decimal" />
+        <add name="lines" read-inner-xml="false" />
       </fields>
     </add>
+
+`{"id":1,"total":7.25,"lines":"<lines><line product="1"/><line product="2"/></lines>"}`
+
+If you want that second line of XML, you have to take a second pass at it:
+
+    <add method="fromxml" >
+      <fields>
+        <add name="product" type="int32" node-type="attribute" />
+      </fields>
+    </add>
+
+    {"id":1,"total":7.25,"product":1}
+    {"id":1,"total":7.25,"product":2}
+
+Reference: [w3schools XML](http://www.w3schools.com/xml/)
+
 ### Get Hash Code ([Object.GetHashCode](http://msdn.microsoft.com/en-us/library/system.object.gethashcode.aspx))
     <!-- produces a mostly unique int32 value for a given object -->
     <add method="gethashcode" />
