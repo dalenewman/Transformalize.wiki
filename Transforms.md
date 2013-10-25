@@ -34,15 +34,27 @@ Transforms usually corresponds to a .NET framework method.  The method attribute
 
 See ([NCalc](https://ncalc.codeplex.com/)) for expression syntax.
 
-### Distance ([GeoCoordinate.GetDistanceTo](http://msdn.microsoft.com/en-us/library/system.device.location.geocoordinate.getdistanceto.aspx))
-    <add method="distance" units="x"><!-- where x is [meters], miles, or kilometers -->
+### Distance
+
+`{"name":"Distance",
+  "desc":"Calculates distance between two coordinates.",
+  "lat":42.101025,
+  "long":-86.48423}`
+
+    <add method="distance"
+         units="miles"
+         from-lat="lat"
+         from-long="long"
+         to-lat="28.419385"
+         to-long="-81.581234">
       <parameters>
-        <add field="1"/> <!-- where 1 is from latitude -->
-        <add field="2"/> <!-- where 2 is from longitude -->
-        <add field="3"/> <!-- where 3 is to latitude -->
-        <add field="4"/> <!-- where 4 is to longitude -->
+        <add field="lat"/>
+        <add field="long"/>
       </parameters>
     </add>
+
+`{"output":985.32863773508757}`
+
 ### Format ([String.Format](http://msdn.microsoft.com/en-us/library/system.string.format.aspx))
     <add method="format" format="" parameter="">
       <parameters/>
