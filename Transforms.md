@@ -121,10 +121,15 @@ Output: `{"time":"2013-10-30 11:29 PM","level":"INFO","records":78,"seconds":2}`
 
 ### From XML
 
+XML, or extensible markup language, is another way to exchange data in a human readable format.  The From XML transform expects a valid line of XML, and produces one or more separate fields as output.  You must define the fields collection.  Each field needs a name at the very least.  There are two specific field attribute related to XML:
+
+* node-type : may be element, or attribute.  The default is element.
+* read-inner-xml : may be true, or false.  The default is true.
+
 If xml is:
 `<order><id>1</id><total>7.25</total><lines><line product="1"/><line product="2"/></lines></order>`
 
-`{"name":"FromXml","desc":"Reads XML from elements or attributes","input":xml}`
+`{"input":xml}`
 
     <add method="fromxml" >
       <fields>
@@ -134,9 +139,9 @@ If xml is:
       </fields>
     </add>
 
-`{"id":1,"total":7.25,"lines":"<lines><line product="1"/><line product="2"/></lines>"}`
+Output: `{"id":1,"total":7.25,"lines":"<lines><line product="1"/><line product="2"/></lines>"}`
 
-If you want that second line of XML, you have to take a second pass at it:
+From XML will not produce multiple records for nested XML automatically.  If you want the nested `<lines/>' collection to produce multiple records, you add a second From XML transform:
 
     <add method="fromxml" >
       <fields>
@@ -144,10 +149,12 @@ If you want that second line of XML, you have to take a second pass at it:
       </fields>
     </add>
 
+Output:
+
     {"id":1,"total":7.25,"product":1}
     {"id":1,"total":7.25,"product":2}
 
-Reference: [w3schools XML](http://www.w3schools.com/xml/)
+Refer to [w3schools XML](http://www.w3schools.com/xml/) to learn more about XML.
 
 ### Get Hash Code ([Object.GetHashCode](http://msdn.microsoft.com/en-us/library/system.object.gethashcode.aspx))
     <!-- produces a mostly unique int32 value for a given object -->
