@@ -158,13 +158,25 @@ Refer to [w3schools XML](http://www.w3schools.com/xml/) to learn more about XML.
 
 ### Get Hash Code
 
-The Get Hash Code transform produces an integer from a given string or object.  If you pass the same value into it on the same computer, it will produce the same integer every time.  You can use this to store a `signature` of a string (or even a long string of text).  Get Hash Code operates on one field's value.  If you want to get a hash code for multiple fields, you can use the Concat transform first, and then run the output of Concat to Get Hash Code to produce a hash code for multiple fields.
+The Get Hash Code transform produces an integer from a given string or object.  If you pass the same value into it on the same computer, it will produce the same integer every time.  Get Hash Code operates on one field's value.  If you want to get a hash code for multiple fields, use it on the output of a Concat transform.
 
 Input: `{"input":"test"}`
 
     <add method="gethashcode" />
 
-Output: `{"output":-871206010}
+Output: `{"output":-871206010}`
+
+Input: `{"input":"test","input2":"test2"}`
+
+    <add method="concat">
+       <parameters>
+          <add field="input"/>
+          <add field="input2"/>
+       </parameters>
+    </add>
+    <add method="gethashcode" />
+
+Output: `{"output":999191952}`
 
 ### Insert ([StringBuilder.Insert](http://msdn.microsoft.com/en-us/library/system.text.stringbuilder.aspx))
     <add method="insert" index="" value="" />
