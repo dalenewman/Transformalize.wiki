@@ -104,7 +104,7 @@ The output would look the same as the input because I'm showing it to you using 
 
 ### From Regex
 
-Regex is short for "regular expression."  In computing, a regular expression is a sequence of characters that forms a search pattern, mainly for use in pattern matching with strings, or string matching.  Use the From Regex transform when you have one, somewhat complicated input, and you want to produce multiple outputs.  From Regex uses the [named groups](http://www.regular-expressions.info/named.html).  Here is an example:
+Regex is short for "regular expression."  In computing, a regular expression is a sequence of characters that forms a search pattern, mainly for use in pattern matching with strings, or string matching.  Use the From Regex transform when you have one, somewhat complicated input, and you want to produce multiple outputs.  From Regex the .NET Framework implementation of [named groups](http://www.regular-expressions.info/named.html).  Here is an example:
 
 Input: `{"input":"2013-10-30 11:29 PM INFO Processed 78 Records in 2 seconds."}`
 
