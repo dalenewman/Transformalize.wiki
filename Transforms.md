@@ -1,6 +1,6 @@
 ### Concat
 
-Concat combines two or more fields.
+Concat combines two or more fields or parameters.  Use the parameters collection to specify the fields and/or value parameters to control the order of concatenation.
 
 Input: `{"input1":"Hello", "input2":"World"}`
 
@@ -36,28 +36,28 @@ Input: `{"input":"10"}`
 
 Output: `{"output":10}`
 
-Note the output 10 is not surrounded by double-quotes.  It's not a string anymore, it's an integer.
+Note the output 10 is not surrounded by double-quotes anymore.  10 is an integer now.
 
 ### Expression
-`{"name":"Expression", "desc":"Runs expressions using NCalc library", "x":2, "y":5}`
 
-    <add method="expression" expression="x+y">
+The expression transform is for quick, mostly mathematical expressions.  Use the parameters collection to pass in fields or values.  To find out what kind of expressions you can perform, refer to the [NCalc](https://ncalc.codeplex.com/) project page.
+
+Input: `{"x":2, "y":5}`
+
+    <add method="expression" expression="x+y*10">
       <parameters>
         <add field="x"/>
         <add field="y"/>
       </parameters>
     </add>
 
-`{"output":8}`
-
-See [NCalc](https://ncalc.codeplex.com/) for expression syntax.
+Output: `{"output":80}`
 
 ### Distance
 
-`{"name":"Distance",
-  "desc":"Calculates distance between two coordinates.",
-  "lat":42.101025,
-  "long":-86.48423}`
+The Distance transform calculates meters, kilometers, or miles between two coordinates.  The transform's attributes `from-lat`, `from-long`, `to-lat`, and `to-long` refer to fields, or coordinates in decimal format.  In the example below, the from coordinates are input fields, and the to coordinates are decimal  coordinates.  While the `from` coordinates change with input, the `to` coordinates stay the same.  The transform calculates distance for each input record.
+
+Input: `{"lat":42.101025,"long":-86.48423}`
 
     <add method="distance"
          units="miles"
@@ -67,7 +67,7 @@ See [NCalc](https://ncalc.codeplex.com/) for expression syntax.
          to-long="-81.581234">
     </add>
 
-`{"output":985.32863773508757}`
+Output: `{"output":985.32863773508757}`
 
 ### Format
 
