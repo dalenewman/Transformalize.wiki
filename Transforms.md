@@ -71,27 +71,36 @@ Output: `{"output":985.32863773508757}`
 
 ### Format
 
-`{"name":"Format", "desc":"Compose a string with smart place-holders.", "first":"John", "last":"Doe"}`
+The Format transform allows you to compose strings with place-holders, and add formatting as well.  To find out what you can do with it, see [Composite Formatting](http://msdn.microsoft.com/en-us/library/txafckwd.aspx).  Here is an example using place holders, and applying a currency format to a number.
 
-    <add method="format" format="The full name is {0} {1}.">
+Input: `{"name":"candy", "price":7}`
+
+    <add method="format" format="{0} is sold for {1:c}.">
       <parameters>
-        <add field="first"/>
-        <add field="last"/>
+        <add field="name"/>
+        <add field="price"/>
       </parameters>
     </add>
 
-`{"output":"The full name is John Doe."}`
+Output: `{"output":"Candy is sold for $7.00."}`
 
-See [Composite Formatting](http://msdn.microsoft.com/en-us/library/txafckwd.aspx) for format syntax.
+### From JSON
 
-### From JSON ([What is JSON?](http://www.w3schools.com/json/))
-    <add method="fromjson">
+JSON, or JavaScript Object Notation, is a text-based open standard designed for human-readable data interchange.  JSON is easily evaluated and turned into `objects` by JavaScript interpreters (like the one in your favorite web-browser).  This transform expects to receive a valid row of JSON and produce one or more separate fields.  You must provide a field mapping (or collection) and specify the name and type for each field.  If you don't know the type, do not specify one and the default `string` is used.
+
+If `input` is: `{"name":"tennis balls","color":"green","qty":3}`
+
+Input: `{"data":input}`
+
+    <add method="FromJson">
       <fields>
-        <add name="" type="" .../>
-        <add name="" type="" .../>
-        ...
+        <add name="name"/>
+        <add name="color"/>
+        <add name="qty" type="int" />
       </fields>
     </add>
+
+The output would look the same as the input because I'm showing it to you using the JSON format.  But, the idea is to have a single string of JSON input, and produce multiple separate fields of output.
 
 ### From Regex ([Regular Expressions - Named Groups](http://www.regular-expressions.info/named.html))
     <add method="fromregex" pattern=""><!-- where pattern contains named groups that match fields -->
