@@ -121,15 +121,15 @@ Output: `{"time":"2013-10-30 11:29 PM","level":"INFO","records":78,"seconds":2}`
 
 ### From XML
 
-XML, or extensible markup language, is another way to exchange data in a human readable format.  The From XML transform expects a valid line of XML, and produces one or more separate fields as output.  You must define the fields collection.  Each field needs a name at the very least.  There are two specific field attribute related to XML:
+XML, or extensible markup language, is another way to exchange data in a human readable format.  The From XML transform expects a valid line of XML, and produces one or more separate fields as output.  You must define the fields collection.  Each field needs a name at the very least.  There are two specific field attributes related to XML:
 
-* node-type : may be element, or attribute.  The default is element.
-* read-inner-xml : may be true, or false.  The default is true.
+* node-type : may be `element`, or `attribute`.  The default is `element`.
+* read-inner-xml : may be `true`, or `false`.  The default is `true`.
 
 If xml is:
 `<order><id>1</id><total>7.25</total><lines><line product="1"/><line product="2"/></lines></order>`
 
-`{"input":xml}`
+Input: `{"input":xml}`
 
     <add method="fromxml" >
       <fields>
@@ -141,7 +141,7 @@ If xml is:
 
 Output: `{"id":1,"total":7.25,"lines":"<lines><line product="1"/><line product="2"/></lines>"}`
 
-From XML will not produce multiple records for nested XML automatically.  If you want the nested `<lines/>' collection to produce multiple records, you add a second From XML transform:
+If you want the nested `<lines/>` collection to produce multiple records, you must add a second From XML transform to the `lines` field:
 
     <add method="fromxml" >
       <fields>
@@ -154,13 +154,21 @@ Output:
     {"id":1,"total":7.25,"product":1}
     {"id":1,"total":7.25,"product":2}
 
-Refer to [w3schools XML](http://www.w3schools.com/xml/) to learn more about XML.
+Refer to [w3schools XML](http://www.w3schools.com/xml/) to learn more about XML.  Currently, the From XML transform handles elements, OR attributes at one time, but not mixed.
 
-### Get Hash Code ([Object.GetHashCode](http://msdn.microsoft.com/en-us/library/system.object.gethashcode.aspx))
-    <!-- produces a mostly unique int32 value for a given object -->
+### Get Hash Code
+
+The Get Hash Code transform produces an integer from a given string or object.  If you pass the same value into it on the same computer, it will produce the same integer every time.  You can use this to store a `signature` of a string (or even a long string of text).  Get Hash Code operates on one field's value.  If you want to get a hash code for multiple fields, you can use the Concat transform first, and then run the output of Concat to Get Hash Code to produce a hash code for multiple fields.
+
+Input: `{"input":"test"}`
+
     <add method="gethashcode" />
+
+Output: `{"output":-871206010}
+
 ### Insert ([StringBuilder.Insert](http://msdn.microsoft.com/en-us/library/system.text.stringbuilder.aspx))
     <add method="insert" index="" value="" />
+
 ### Javascript ([Javascript.NET](https://javascriptdotnet.codeplex.com/))
     <!-- runs javascript with Javascript.NET library -->
     <add method="javascript" script="" parameter="">
@@ -169,6 +177,7 @@ Refer to [w3schools XML](http://www.w3schools.com/xml/) to learn more about XML.
       </scripts>
       <parameters/>
     </add>
+
 ### Join ([String.Join](http://msdn.microsoft.com/en-us/library/System.String.Join.aspx))
     <!-- similar to concat method, except puts a separator in between each input -->
     <add method="join" separator="s" parameter=""><!-- where s is any text you want in between each parameter -->
