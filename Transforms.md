@@ -86,7 +86,7 @@ Output: `{"output":"Candy is sold for $7.00."}`
 
 ### From JSON
 
-JSON, or JavaScript Object Notation, is a text-based open standard designed for human-readable data interchange.  JSON is easily evaluated and turned into `objects` by JavaScript interpreters (like the one in your favorite web-browser).  This transform expects to receive a valid row of JSON and produce one or more separate fields.  You must provide a field mapping (or collection) and specify the name and type for each field.  If you don't know the type, do not specify one and the default `string` is used.
+JSON, or JavaScript Object Notation, is a text-based open standard designed for human-readable data interchange.  JSON is easily evaluated and turned into `objects` by JavaScript interpreters (like the one in your favorite web-browser).  This transform expects to receive a valid row of JSON and produce one or more separate fields.  You must provide a field mapping (or collection) and specify the name and type for each field.  If you don't know the type, the default `string` is used.
 
 If `input` is: `{"name":"tennis balls","color":"green","qty":3}`
 
@@ -102,14 +102,22 @@ Input: `{"data":input}`
 
 The output would look the same as the input because I'm showing it to you using the JSON format.  But, the idea is to have a single string of JSON input, and produce multiple separate fields of output.
 
-### From Regex ([Regular Expressions - Named Groups](http://www.regular-expressions.info/named.html))
-    <add method="fromregex" pattern=""><!-- where pattern contains named groups that match fields -->
+### From Regex
+
+Regex is short for "regular expression."  In computing, a regular expression is a sequence of characters that forms a search pattern, mainly for use in pattern matching with strings, or string matching.  Use the From Regex transform when you have one, somewhat complicated input, and you want to produce multiple outputs.  From Regex uses the [named groups](http://www.regular-expressions.info/named.html).  Here is an example:
+
+Input: `{"input":"2013-10-30 11:29 PM INFO Processed 78 Records in 2 seconds."}`
+
+    <add method="fromregex" pattern="(?<time>^.{19}) (?<level>TRACE|DEBUG|INFO|WARN|ERROR)[^\d]*(?<records>\d*)[^\d]*(?<seconds>\d*)">
       <fields>
-        <add name="" type="" .../>
-        <add name="" type="" .../>
-        ...
+        <add name="time" type="datetime"/>
+        <add name="level"/>
+        <add name="records" type="int"/>
+        <add name="seconds" type="int"/>
       </fields>
     </add>
+
+Output: `{"time":"2013-10-30 11:29 PM","level":"INFO","records":78,"seconds":2}`
 
 ### From XML
 
