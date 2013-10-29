@@ -1,5 +1,8 @@
 ### Concat
-`{"name":"Concat", "description":"Concatenates input parameters to single output"}`
+
+Concat combines two or more fields.
+
+Input: `{"input1":"Hello", "input2":"World"}`
 
     <add method="concat">
       <parameters>
@@ -9,14 +12,31 @@
       </parameters>
     </add>
 
-`{"output":"Concat Concatenates input parameters to single output"}`
+Output: `{"output":"Hello World"}`
 
 ### Convert
-`{"name":"Convert", "desc":"Converts input to a specified datatype.", "input":"10"}`
+
+Data comes in different types, e.g. dates, numbers, etc.  Sometimes you need to change the type.  If you know your data is convertible, use Convert to convert to a specified data type.  Data types include:
+
+- string
+- int16
+- int32 or int
+- int64 or long
+- datetime
+- double
+- decimal
+- char
+- boolean or bool
+- single
+- guid
+
+Input: `{"input":"10"}`
 
     <add method="convert" to="int32" />
 
-`{"output":10}`
+Output: `{"output":10}`
+
+Note the output 10 is not surrounded by double-quotes.  It's not a string anymore, it's an integer.
 
 ### Expression
 `{"name":"Expression", "desc":"Runs expressions using NCalc library", "x":2, "y":5}`
