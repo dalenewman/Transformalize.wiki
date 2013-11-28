@@ -178,8 +178,15 @@ Input: `{"input":"test","input2":"test2"}`
 
 Output: `{"output":999191952}`
 
-### Insert ([StringBuilder.Insert](http://msdn.microsoft.com/en-us/library/system.text.stringbuilder.aspx))
-    <add method="insert" index="" value="" />
+### Insert
+
+If you want to insert some text into some other text at a certain point, use this transform.  If you specify an (zero-based) index greater than the number of characters in the text, it will just pass the text through.
+
+Input: `{"input":"Insertere"}`
+
+    <add method="insert" index="6" value=" H" />
+
+Output: `{"output":"Insert Here"}`
 
 ### Javascript ([Javascript.NET](https://javascriptdotnet.codeplex.com/))
     <!-- runs javascript with Javascript.NET library -->
