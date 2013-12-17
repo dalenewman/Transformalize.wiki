@@ -1,38 +1,38 @@
-+ concat
-+ convert
-+ distance
-+ distinctwords
-+ expression
-+ format
-+ fromjson
-+ fromregex
-+ fromxml
-+ gethashcode
-+ if
-+ insert
-+ javascript
-+ join
-+ left
-+ length
-+ map
-+ padleft
-+ padright
-+ regexreplace
-+ remove
-+ replace
-+ right
-+ substring
-+ template
-+ timeofday
-+ tojson
-+ tolocaltime
-+ tolower
-+ tostring
-+ totitlecase
-+ toupper
-+ trim
-+ trimend
-+ trimstart
++ concat - concatenates (joins) text end to end
++ convert - converts to another data type
++ distance - calculates distance between geo coordinates
++ distinctwords - removes duplicate words from a sentence
++ expression - performs mathematical expressions
++ format - performs composite formatting with place-holders and format codes
++ fromjson - parses json into separate output 
++ fromregex - parses text into separate output using regular expression groups
++ fromxml - parses xml into separate output using element or attribute names
++ gethashcode - produces the same integer given the same string 
++ if - performs simple if-then-else logic
++ insert - inserts text into specific string of other text 
++ javascript - runs javascript 
++ join - joins text with separator in between
++ left - keeps specific length of left-most characters from text, discards the rest
++ length - measures length (number of characters) of text
++ map - maps specific input to specific output, based on static values or sql query
++ padleft - pads character to left of string to given length
++ padright - pads character to right of string to given length
++ regexreplace - replaces characters matched by regular expression with replacement text
++ remove - removes characters at a specific starting point and length from a string
++ replace - replaces exact characters match with replacement text 
++ right - keeps specific length of right-most characters from text, discards the rest
++ substring - keeps specific length of text at a starting index, discards the rest
++ template - runs razor template engine
++ timeofday - converts time portion of datetime to total days, hours, minutes, seconds, or milliseconds
++ tojson - combines multiple inputs into json
++ tolocaltime - converts time between time zones
++ tolower - converts text to lower case
++ tostring - converts non strings to strings respecting format codes
++ totitlecase - converts text to title case (or proper case)
++ toupper - converts text to upper case
++ trim - trims specific characters from start and end of text
++ trimend - trims specific characters from end of text
++ trimstart - trims specific characters from start of text
 
 ### Concat
 Concat combines two or more fields or parameters.  Use the parameters collection to specify the fields and/or value parameters to control the order of concatenation.
