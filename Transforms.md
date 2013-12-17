@@ -1,9 +1,22 @@
 + concat - concatenates (joins) text end to end
+ + parameters
 + convert - converts to another data type
+ + to = datatype
+ + format = input format (optional)
 + distance - calculates distance between geo coordinates
+ + units = meters, kilometers, or miles
+ + from-lat = input field or literal latitude
+ + from-long = input field or literal longitude
+ + to-lat = input field or literal latitude
+ + to-long = input field or literal longitude
 + distinctwords - removes duplicate words from a sentence
+ + separator = character that separates the words
 + expression - performs mathematical expressions
+ + expression - see [NCalc](https://ncalc.codeplex.com/)
+ + parameter(s)
 + format - performs composite formatting with place-holders and format codes
+ + format - see [Composite Formatting](http://msdn.microsoft.com/en-us/library/txafckwd.aspx)
+ + parameter(s)
 + fromjson - parses json into separate output 
 + fromregex - parses text into separate output using regular expression groups
 + fromxml - parses xml into separate output using element or attribute names
