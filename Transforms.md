@@ -1,5 +1,40 @@
-### Concat
++ concat
++ convert
++ distance
++ distinctwords
++ expression
++ format
++ fromjson
++ fromregex
++ fromxml
++ gethashcode
++ if
++ insert
++ javascript
++ join
++ left
++ length
++ map
++ padleft
++ padright
++ regexreplace
++ remove
++ replace
++ right
++ substring
++ template
++ timeofday
++ tojson
++ tolocaltime
++ tolower
++ tostring
++ totitlecase
++ toupper
++ trim
++ trimend
++ trimstart
 
+### Concat
 Concat combines two or more fields or parameters.  Use the parameters collection to specify the fields and/or value parameters to control the order of concatenation.
 
 Input: `{"input1":"Hello", "input2":"World"}`
