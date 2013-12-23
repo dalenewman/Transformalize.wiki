@@ -32,7 +32,9 @@
 + padright - pads character to right of string to given length
 + regexreplace - replaces characters matched by regular expression with replacement text
 + remove - removes characters at a specific starting point and length from a string
-+ replace - replaces exact characters match with replacement text 
++ replace - replaces exact characters match with replacement text
+ + old-value
+ + new-value
 + right - keeps specific length of right-most characters from text, discards the rest
 + substring - keeps specific length of text at a starting index, discards the rest
 + template - runs razor template engine
