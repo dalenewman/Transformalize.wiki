@@ -46,8 +46,14 @@
 + totitlecase - converts text to title case (or proper case)
 + toupper - converts text to upper case
 + trim - trims specific characters from start and end of text
+ + trim-chars
 + trimend - trims specific characters from end of text
+ + trim-chars
 + trimstart - trims specific characters from start of text
+ + trim-chars
++ trimstartappend - append separator and result of trimstart to original string
+ + trim-chars
+ + separator
 
 ### Concat
 Concat combines two or more fields or parameters.  Use the parameters collection to specify the fields and/or value parameters to control the order of concatenation.
