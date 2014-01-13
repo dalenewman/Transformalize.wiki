@@ -17,32 +17,70 @@
 + format - performs composite formatting with place-holders and format codes
  + format - see [Composite Formatting](http://msdn.microsoft.com/en-us/library/txafckwd.aspx)
  + parameter(s)
-+ fromjson - parses json into separate output 
++ fromjson - parses json into separate output
+ + field(s)
 + fromregex - parses text into separate output using regular expression groups
+ + pattern
+ + field(s)
 + fromxml - parses xml into separate output using element or attribute names
+ + field(s)
 + gethashcode - produces the same integer given the same string 
 + if - performs simple if-then-else logic
-+ insert - inserts text into specific string of other text 
-+ javascript - runs javascript 
+ + left (parameter)
+ + operator
+ + right (parameter)
+ + then (parameter)
+ + else (parameter)
++ insert - inserts text into specific string of other text
+ + start-index
+ + value
++ javascript - runs javascript
+ + script(s)
+ + parameter(s)
 + join - joins text with separator in between
+ + separator
+ + parameters
 + left - keeps specific length of left-most characters from text, discards the rest
+ + length
 + length - measures length (number of characters) of text
 + map - maps specific input to specific output, based on static values or sql query
+ + map (reference)
 + padleft - pads character to left of string to given length
+ + total-width
+ + padding-char
 + padright - pads character to right of string to given length
+ + total-width
+ + padding-char
 + regexreplace - replaces characters matched by regular expression with replacement text
+ + pattern
+ + replacement
+ + count
 + remove - removes characters at a specific starting point and length from a string
+ + start-index
+ + length
 + replace - replaces exact characters match with replacement text
  + old-value
  + new-value
 + right - keeps specific length of right-most characters from text, discards the rest
+ + length
 + substring - keeps specific length of text at a starting index, discards the rest
+ + start-index
+ + length
 + template - runs razor template engine
+ + template(s)
+ + template-model-type
+ + parameter(s)
 + timeofday - converts time portion of datetime to total days, hours, minutes, seconds, or milliseconds
+ + time-component
+ + parameter
 + tojson - combines multiple inputs into json
-+ tolocaltime - converts time between time zones
+ + parameters(s)
++ timezone - converts time between time zones
+ + from-time-zone
+ + to-time-zone (optionally inherit setting from project's time-zone)
 + tolower - converts text to lower case
 + tostring - converts non strings to strings respecting format codes
+ + format
 + totitlecase - converts text to title case (or proper case)
 + toupper - converts text to upper case
 + trim - trims specific characters from start and end of text
