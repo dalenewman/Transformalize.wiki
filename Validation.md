@@ -13,19 +13,60 @@ Most validation methods take these settings:
 + message-append - true to append the message to the message-field, or false to over-write it.
 + negated - reverses the value of the result-field
 
-Here is a list of the currently implemented validation methods:
+Here is a list of the currently implemented validation methods and their additional parameters:
+
 + containscharacters
   + characters
   + contains-characters
     + Any: validation is successful when 1+ characters is present in the test value.
     + All: validation is successful when all characters are present in the test value.
 + datetimerange
+  + lower-bound: a valid string representation of a date
+  + lower-bound-type
+    + Ignore: Ignore the lower bound
+    + Inclusive: Allow values equal to the upper bound
+    + Exclusive: Reject values equal to the upper bound
+  + upper-bound
+  + upper-bound-type
 + domain
-+ isjson
+  + separator: a character used to separate the values listed in the domain attribute
+  + domain: a separator delimited list of values included in the domain
 + notnull
 + fieldcomparison
+  + target-field
+  + operator
+    + Equal
+    + NotEqual
+    + GreaterThan
+    + GreaterThanEqual
+    + LessThan
+    + LessThanEqual
 + range
+  + lower-bound
+  + lower-bound-type
+  + upper-bound
+  + upper-bound-type
 + regex
+  + pattern
 + relativedatetime
+  + lower-bound: in integer form
+  + lower-unit
+    + None
+    + Second
+    + Minute
+    + Hour
+    + Day
+    + Month
+    + Year
+  + lower-bound-type
+  + upper-bound
+  + upper-unit
+  + upper-bound-type
 + stringlength
+  + lower-bound: in integer form
+  + lower-bound-type
+  + upper-bound
+  + upper-bound-type
 + typeconversion
+  + type
++ isjson
