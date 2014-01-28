@@ -5,7 +5,7 @@ Validation is interchangeable with transformation.  However, validation does not
 
 The `result-field` is either true, or false.  The `message-field` is only returned in case of failure.  It provides the failure reason.
 
-Most validation methods take these settings:
+All validation methods take these settings:
 
 + result-field
 + message-field
@@ -62,6 +62,8 @@ Here is a list of the currently implemented validation methods and their additio
   + upper-bound
   + upper-unit
   + upper-bound-type
++ startswith
+  + value
 + stringlength
   + lower-bound: in integer form
   + lower-bound-type
