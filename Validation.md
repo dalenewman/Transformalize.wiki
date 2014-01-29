@@ -11,7 +11,7 @@ All validation methods take these settings:
 + message-field
 + message-template - a template containing tokens that include the field, and/or test value.
 + message-append - true to append the message to the message-field, or false to over-write it.
-+ negated - reverses the value of the result-field
++ negated - reverses intention of the validator (i.e. test for "notnull" negated is test for "null")
 
 Here is a list of the currently implemented validation methods and their additional parameters:
 
