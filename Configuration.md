@@ -3,6 +3,15 @@ Overview
 * providers
   * name
   * type
+    * (input)
+      * sqlserver (default)
+      * file
+      * folder
+      * internal
+      * mysql
+    * (output)
+      * sqlserver
+      * file (limited to single entity) 
 * connections
   * (common)
     * name
