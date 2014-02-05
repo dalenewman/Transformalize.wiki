@@ -6,19 +6,19 @@ Overview
 * connections
   * (common)
     * name
-    * provider
-    * start
+    * provider (sqlserver)
+    * start (1)
     * end
-    * enabled
+    * enabled (true)
   * (database)
     * connection-string
     * database
-    * server
+    * server (localhost)
     * user
     * password
     * port
     * compatibility-level
-    * batch-size
+    * batch-size (500)
   * (file and/or folder)
     * file
     * folder
@@ -29,5 +29,6 @@ Overview
     * delimiter
     * search-pattern
     * search-option
-      * 
+      * AllDirectories
+      * TopDirectoryOnly (default)
     * line-delimiter
