@@ -48,3 +48,19 @@ Overview
   * content-type
     * raw (default)
     * html
+  * settings
+    * name
+    * value
+    * type
+  * actions
+    * action
+      * copy (the output of the template to...)
+        * file
+      * open (the output of the template to...)
+        * file
+      * run (the output of the template...)
+        * connection
+      * web (a web-request)
+        * url
+        * method (get)
+    * mode(s) - allow you to limit actions to modes
