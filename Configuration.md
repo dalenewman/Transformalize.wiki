@@ -23,7 +23,11 @@ Overview
     * file
     * folder
     * error-mode
+      * ThrowException
+      * SaveAndContinue (default)
+      * IgnoreAndContinue
     * delimiter
     * search-pattern
     * search-option
+      * 
     * line-delimiter
