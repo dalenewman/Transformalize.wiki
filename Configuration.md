@@ -41,3 +41,10 @@ Overview
       * AllDirectories
       * TopDirectoryOnly (default)
     * line-delimiter
+* templates
+  * name
+  * file
+  * cache (false)
+  * content-type
+    * raw (default)
+    * html
