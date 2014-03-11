@@ -23,29 +23,29 @@
  + pattern
  + field(s)
 + fromxml - parses xml into separate output using element or attribute names
- + field(s)
+  + field(s)
 + filter - filters to rows matching value given an operator
- + value
- + operator
-   + Equal
-   + NotEqual
-   + GreaterThan
-   + GreaterThanEqual
-   + LessThan
-   + LessThanEqual
+  + value
+  + operator
+    + Equal
+    + NotEqual
+    + GreaterThan
+    + GreaterThanEqual
+    + LessThan
+    + LessThanEqual
 + gethashcode - produces the same integer given the same string 
 + if - performs simple if-then-else logic
- + left (parameter)
- + operator
-   + Equal
-   + NotEqual
-   + GreaterThan
-   + GreaterThanEqual
-   + LessThan
-   + LessThanEqual
- + right (parameter)
- + then (parameter)
- + else (parameter)
+  + left (parameter)
+  + operator
+    + Equal
+    + NotEqual
+    + GreaterThan
+    + GreaterThanEqual
+    + LessThan
+    + LessThanEqual
+  + right (parameter)
+  + then (parameter)
+  + else (parameter)
 + insert - inserts text into specific string of other text
  + start-index
  + value
