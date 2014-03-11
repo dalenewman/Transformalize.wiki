@@ -27,22 +27,22 @@
 + filter - filters to rows matching value given an operator
  + value
  + operator
-  + Equal
-  + NotEqual
-  + GreaterThan
-  + GreaterThanEqual
-  + LessThan
-  + LessThanEqual
+   + Equal
+   + NotEqual
+   + GreaterThan
+   + GreaterThanEqual
+   + LessThan
+   + LessThanEqual
 + gethashcode - produces the same integer given the same string 
 + if - performs simple if-then-else logic
  + left (parameter)
  + operator
-  + Equal
-  + NotEqual
-  + GreaterThan
-  + GreaterThanEqual
-  + LessThan
-  + LessThanEqual
+   + Equal
+   + NotEqual
+   + GreaterThan
+   + GreaterThanEqual
+   + LessThan
+   + LessThanEqual
  + right (parameter)
  + then (parameter)
  + else (parameter)
