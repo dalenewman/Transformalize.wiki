@@ -11,9 +11,6 @@
  + to-long = input field or literal longitude
 + distinctwords - removes duplicate words from a sentence
  + separator = character that separates the words
-+ expression - performs mathematical expressions
- + expression - see [NCalc](https://ncalc.codeplex.com/)
- + parameter(s)
 + format - performs composite formatting with place-holders and format codes
  + format - see [Composite Formatting](http://msdn.microsoft.com/en-us/library/txafckwd.aspx)
  + parameter(s)
