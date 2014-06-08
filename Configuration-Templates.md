@@ -27,11 +27,7 @@
         * cc
         * bcc
         * subject
-        * host (an smtp server)
-        * port (usually 25)
-        * username
-        * password
-        * enable-ssl
+        * connection (mail)
         * html (default true, but beware of limited support in email viewers)
       * exec
         * file
