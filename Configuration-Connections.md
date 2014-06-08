@@ -27,3 +27,9 @@
       * AllDirectories
       * TopDirectoryOnly (default)
     * line-delimiter
+  * (mail)
+    * server (aka host, an smtp server)
+    * port (usually 25)
+    * user
+    * password
+    * enable-ssl
