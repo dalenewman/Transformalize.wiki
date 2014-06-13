@@ -6,7 +6,7 @@
 	<processes>
 		<add name="FullBackup" enabled="true">
 		  <connections>
-			<add name="input" server="@Server" database="master" />
+			<add name="input" provider="sqlserver" server="@Server" database="master" />
 			<add name="output" provider="file" file="c:\temp\backup.sql" include-header="false" />
 		  </connections>
 		  <actions>
@@ -50,20 +50,19 @@
 
 ###Running###
 
-Instead of a hard-coding a specific server name and folder, I used place-holders for `@Server` and `@Folder`.  When I run it, I will pass in the specific server and folder via URL parameters.
+Instead of a hard-coding a specific server name and folder, I used place-holders for `@Server` and `@Folder`.  When I run it, I will pass in specific server and folder names via URL parameters.
 
 `tfl.exe "http://localhost/full-backups.xml?Server=localhost%5cSQLEXPRESS&Folder=c%3a%5cctemp"`
 
-Three important notes to consider when calling a configuration like this:
+Two important notes to consider when calling a configuration like this:
 
-1. Your configuration file must be hosted on a web server.  A web server understands that anything after the `?` character is a query string.
-2. URL encode where necessary (e.g. I have URL encoded the `:` and `\` characters above).
-3. Double quoted the command line argument to ensure it is read as a single argument.
+1. URL encode where necessary (e.g. I have URL encoded the `:` and `\` characters above).
+2. Double quote the command line argument to ensure it is read as a single argument.
 
 ###Explanation###
 
 ####Connections####
-An input and output connection is defined.  In this case, the input is SQL Server because the default provider is `sqlserver`.  The output is `c:\temp\backup.sql`.
+An input and output connection is defined.  The input is from the SQL Server's master database. The output is `c:\temp\backup.sql`.
 
 ```xml
 <add name="input" server="@Server" database="master" />
