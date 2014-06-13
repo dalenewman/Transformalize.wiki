@@ -50,12 +50,12 @@
 
 ###Running###
 
-Notice that instead of a specific server name and folder, I have `@place-holders`.  If you host the xml configuration file on a web server, you may use url parameters like this:
+Instead of a hard-coding a specific server name and folder, I used place-holders for `@Server` and `@Folder`.  When I run it, I will pass in the specific server and folder via URL parameters.
 
-`tfl.exe "http://localhost/full-backups.xml?Server=localhost%5cSQLEXPRESS&Folder=c%3a%5cctemp"`
+`tfl.exe "http://localhost/full-backups.xml?Server=**localhost%5cSQLEXPRESS**&Folder=**c%3a%5cctemp**"`
 
-Two import notes to consider when calling configuration from web server:
+Two important notes to consider when calling a configuration like this:
 
-1. URL encode where necessary (e.g. I have URL encoded the `:` and `\` characters above).
-2. Double quoted the command line argument to ensure it is read as a single argument.
-
+1. Your configuration file must be hosted on a web server.  A web server understands that anything after the `?` character is a parameter string.
+2. URL encode where necessary (e.g. I have URL encoded the `:` and `\` characters above).
+3. Double quoted the command line argument to ensure it is read as a single argument.
