@@ -74,7 +74,7 @@ There is an input and output connection:
 
 ####Entities####
 
-Normally, you don't provide the SQL for an entity, but you can over-ride the SQL run with the `sql-override` element if you want to.  This query will pull all the user database names:
+Normally, TFL creates the SQL for an entity, but you can over-ride that if you want to. This query pulls the database names:
 
 ```sql
 SELECT [name] AS [Database]
@@ -97,9 +97,10 @@ I define the expected database field and then two calculated-fields.  The first 
       </parameters>
     </add>
   </transforms>
-</add>```
+</add>
+```
 
-The transform uses the `format` method, which is implemented with the .NET `string.Format()` method.  I have included the Database and Now fields as parameters and set place-holders {0} and {1} for them in the intended SQL.  When the data is output to the file, it comes out like this:
+The transform uses the `format` method, which is .NET's `string.Format()` method.  I have included the `Database` and `Now` fields as parameters.  I set place-holders {0} and {1} for them.  When the data is output to the file, it comes out transformed like this:
 
 ```bash
 BACKUP DATABASE [Northwind] TO DISK = N'c:\temp\SqlBackups\Northwind-20140613-160308.bak' WITH NOFORMAT, NOINIT, NAME = 'Northwind Full Backup', SKIP, NOREWIND, NOUNLOAD, STATS = 10;
@@ -109,13 +110,13 @@ BACKUP DATABASE [AdventureWorks] TO DISK = N'c:\temp\SqlBackups\AdventureWorks-2
 ```
 
 ####Actions####
-By default, an action runs after the process.  Here is the definition for the action that runs the newly created SQL script:
+By default, actions run after a process. Here is the action that runs the newly created SQL script:
 
 ```xml
 <add action="run" file="c:\temp\backup.sql" connection="input" />
 ```
 
-This basically says "Run the contents of `c:\temp\backup.sql` against the input connection.
+This says "Run the contents of `c:\temp\backup.sql` against the input connection.
 
 If everything goes as expected, TFL will output something like this:
 
@@ -128,3 +129,5 @@ If everything goes as expected, TFL will output something like this:
 16:14:55 | Info | FullBackup | All................. | backup.sql ran successfully.
 16:14:55 | Info | FullBackup | All................. | Process affected 39 records in 00:11:46.2697843.
 ```
+
+In my case, I had 39 databases on my computer, and a couple of them were **HUGE**!
