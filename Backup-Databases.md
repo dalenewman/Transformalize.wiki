@@ -1,5 +1,7 @@
 ###Instructions###
 
+The configuration for backing up all the "user" databases on a SQL Server is as follows:
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <transformalize>
@@ -50,16 +52,20 @@
 
 ###Running###
 
-Instead of a hard-coding a specific server name and folder, I used place-holders for `@Server` and `@Folder`.  When I run it, I will pass in specific server and folder names via URL parameters.
+Instead of a hard-coding a server and folder, I used place-holders.  I will pass them in via via URL parameters like this:
 
-tfl.exe "full-backups.xml?Server=*localhost\SQLEXPRESS*&Folder=*c:\SqlBackups*"
+```bash
+tfl.exe "full-backups.xml?Server=localhost\SQLEXPRESS&Folder=c:\SqlBackups"
+```
 
 Note: Make sure to double quote the command line argument to ensure it is read as a single argument.
 
 ###Explanation###
 
 ####Connections####
-An input and output connection is defined.  The input is from the SQL Server's master database. The output is `c:\temp\backup.sql`.
+There is an input and output connection:
++ The input is _from_ a SQL Server's master database.
++ The output is _to_ a file (`c:\temp\backup.sql` in this case).
 
 ```xml
 <add name="input" server="@Server" database="master" />
@@ -82,17 +88,16 @@ AND database_id > 4;
 I define the expected database field and then two calculated-fields.  The first field, with a `now` transform generates the current date time.  The second composes a SQL statement to backup the database:
 
 ```xml
-        <add name="Sql" length="1000" primary-key="true">
-          <transforms>
-            <add method="format" format="BACKUP DATABASE [{0}] TO DISK = N'@Folder\{0}.{1:yyyy.MM.dd}.bak' WITH NOFORMAT, NOINIT, NAME = '{0} Full Backup', SKIP, NOREWIND, NOUNLOAD, STATS = 10;">
-              <parameters>
-                <add field="Database" />
-                <add field="Now" />
-              </parameters>
-            </add>
-          </transforms>
-        </add>
-```
+<add name="Sql" length="1000" primary-key="true">
+  <transforms>
+    <add method="format" format="BACKUP DATABASE [{0}] TO DISK = N'@Folder\{0}.{1:yyyy.MM.dd}.bak' WITH NOFORMAT, NOINIT, NAME = '{0} Full Backup', SKIP, NOREWIND, NOUNLOAD, STATS = 10;">
+      <parameters>
+        <add field="Database" />
+        <add field="Now" />
+      </parameters>
+    </add>
+  </transforms>
+</add>```
 
 The transform uses the `format` method, which is implemented with the .NET `string.Format()` method.  I have included the Database and Now fields as parameters and set place-holders {0} and {1} for them in the intended SQL.  When the data is output to the file, it comes out like this:
 
