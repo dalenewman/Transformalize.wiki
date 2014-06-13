@@ -1,50 +1,52 @@
 ###Instructions###
 
-	<?xml version="1.0" encoding="utf-8"?>
-	<transformalize>
-		<processes>
-			<add name="FullBackup" enabled="true">
-			  <connections>
-				<add name="input" server="@Server" database="master" />
-				<add name="output" provider="file" file="c:\temp\backup.sql" include-header="false" />
-			  </connections>
-			  <actions>
-				<add action="run" file="c:\temp\backup.sql" connection="input" />
-			  </actions>
-			  <entities>
-				<add name="DatabaseBackups" detect-changes="false">
-				  <sql-override sql="
-					SELECT [name] AS [Database]
-					FROM sys.databases WITH (NOLOCK)
-					WHERE [state] = 0
-					AND database_id &gt; 4;                    
-				  "
-				  />
-				  <fields>
-					<add name="Database" length="128" output="false" />
-				  </fields>
-				  <calculated-fields>
-					<add name="Now" type="datetime" output="false">
-					  <transforms>
-						<add method="now" to-time-zone="Eastern Standard Time" />
-					  </transforms>
-					</add>
-					<add name="Sql" length="2000" primary-key="true">
-					  <transforms>
-						<add method="format" format="BACKUP DATABASE [{0}] TO DISK = N'@Folder\{0}-{1:yyyyMMdd-HHmmss}.bak' WITH NOFORMAT, NOINIT, NAME = '{0} Full Backup', SKIP, NOREWIND, NOUNLOAD, STATS = 10;">
-						  <parameters>
-							<add field="Database" />
-							<add field="Now" />
-						  </parameters>
-						</add>
-					  </transforms>
-					</add>
-				  </calculated-fields>
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<transformalize>
+	<processes>
+		<add name="FullBackup" enabled="true">
+		  <connections>
+			<add name="input" server="@Server" database="master" />
+			<add name="output" provider="file" file="c:\temp\backup.sql" include-header="false" />
+		  </connections>
+		  <actions>
+			<add action="run" file="c:\temp\backup.sql" connection="input" />
+		  </actions>
+		  <entities>
+			<add name="DatabaseBackups" detect-changes="false">
+			  <sql-override sql="
+				SELECT [name] AS [Database]
+				FROM sys.databases WITH (NOLOCK)
+				WHERE [state] = 0
+				AND database_id &gt; 4;                    
+			  "
+			  />
+			  <fields>
+				<add name="Database" length="128" output="false" />
+			  </fields>
+			  <calculated-fields>
+				<add name="Now" type="datetime" output="false">
+				  <transforms>
+					<add method="now" to-time-zone="Eastern Standard Time" />
+				  </transforms>
 				</add>
-			  </entities>
+				<add name="Sql" length="2000" primary-key="true">
+				  <transforms>
+					<add method="format" format="BACKUP DATABASE [{0}] TO DISK = N'@Folder\{0}-{1:yyyyMMdd-HHmmss}.bak' WITH NOFORMAT, NOINIT, NAME = '{0} Full Backup', SKIP, NOREWIND, NOUNLOAD, STATS = 10;">
+					  <parameters>
+						<add field="Database" />
+						<add field="Now" />
+					  </parameters>
+					</add>
+				  </transforms>
+				</add>
+			  </calculated-fields>
 			</add>
-		</processes>
-	</transformalize>
+		  </entities>
+		</add>
+	</processes>
+</transformalize>
+```
 
 ###Running###
 
