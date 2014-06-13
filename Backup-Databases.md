@@ -52,12 +52,9 @@
 
 Instead of a hard-coding a specific server name and folder, I used place-holders for `@Server` and `@Folder`.  When I run it, I will pass in specific server and folder names via URL parameters.
 
-`tfl.exe "http://localhost/full-backups.xml?Server=localhost%5cSQLEXPRESS&Folder=c%3a%5cctemp"`
+tfl.exe "full-backups.xml?Server=*localhost\SQLEXPRESS*&Folder=*c:\SqlBackups*"
 
-Two important notes to consider when calling a configuration like this:
-
-1. URL encode where necessary (e.g. I have URL encoded the `:` and `\` characters above).
-2. Double quote the command line argument to ensure it is read as a single argument.
+Note: Make sure to double quote the command line argument to ensure it is read as a single argument.
 
 ###Explanation###
 
