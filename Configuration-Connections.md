@@ -38,6 +38,7 @@ or
      provider="file"
      file=""
      delimiter=","
+     start="1"
 />
 ```
 
@@ -47,6 +48,7 @@ or
 <add name=""
      provider="folder"
      delimiter=","
+     start="1"
      error-mode="SaveAndContinue"
      search-pattern="*.*"
      search-option="TopDirectoryOnly" 
