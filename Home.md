@@ -1,4 +1,4 @@
-I created Transformalize to transform normalized relational data into star models.  This is something you do when you build data warehouses.  Basically, you identify a key fact you're interested in, and bring all the related data into dimensions that only a single relationship (aka join) away from the fact.
+I created Transformalize to transform normalized relational data into [star schema](http://en.wikipedia.org/wiki/Star_schema).  This is something you do when you build data warehouses.
 
 After doing a few manually, I realized it could be automated, or configuration based.  At the start, I knew I wanted these features:
 
