@@ -1,3 +1,6 @@
+###Purpose###
+Let's pretend you don't have SQL Server Management Studio, or the SQL Agent.  You can use Transformalize to backup all your databases instead.  It creates unique names so you can schedule it to run everyday with your task manager.
+
 ###Instructions###
 
 The configuration for backing up all the "user" databases on a SQL Server is as follows:
