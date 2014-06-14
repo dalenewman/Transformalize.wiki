@@ -77,7 +77,7 @@ There is an input and output connection:
 
 ####Entities####
 
-Normally, TFL creates the SQL for an entity, but you can over-ride that if you want to. This query pulls the database names:
+Normally, TFL writes the SQL for an entity, but you can over-ride that if you want to. This query pulls the online (state=0) user (database_id>4) database names:
 
 ```sql
 SELECT [name] AS [Database]
