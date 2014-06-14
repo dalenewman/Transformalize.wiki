@@ -53,15 +53,18 @@ or
 />
 ```
 
-* error-mode
-  * ThrowException
-  * SaveAndContinue (default)
-  * IgnoreAndContinue
+**Error Modes** are `ThrowException`, `SaveAndContinue` (default), or `IgnoreAndContinue`.
+**Search Option** are `AllDirectories`, or `TopDirectoryOnly` (default).
 
-* search-option
-  * AllDirectories
-  * TopDirectoryOnly (default)
+####Mail Properties####
 
-
-  * (mail)
-    * enable-ssl
+```xml
+<add name="mail"
+     provider="mail"
+     server=""
+     port="25"
+     user=""
+     password=""
+     enable-ssl="false"
+/>
+```
