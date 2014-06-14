@@ -3,7 +3,7 @@ Let's pretend you don't have SQL Server Management Studio, or the SQL Agent.  Yo
 
 ###Instructions###
 
-The configuration for backing up all the "user" databases on a SQL Server is as follows:
+Below, is the contents of **full-backups.xml**.  It's a configuration for backing up all your user databases on SQL Server.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -55,7 +55,7 @@ The configuration for backing up all the "user" databases on a SQL Server is as 
 
 ###Running###
 
-Instead of a hard-coding a server and folder, I use SQL style `@parameters`. I pass them in via a query string like this:
+Instead of a hard-coding a server and folder, I use SQL style parameters @Server and @Folder above. Then, when running tfl.exe, I pass a query string in with the values like this:
 
 ```bash
 tfl.exe "full-backups.xml?Server=localhost\SQLEXPRESS&Folder=c:\SqlBackups"
