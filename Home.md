@@ -1,1 +1,7 @@
-Welcome to the Transformalize wiki!
+Transformalize was originally designed to "de-normalize" and transform relation databases to star model databases.  What does it mean to go from a normalized database to a star model?  Oh I was hoping you wouldn't ask that...
+
+Basically, you'll find that relational databases are often made up of many tables.  There are so many tables because the designer is trying to keep all the different types of information separate.  He doesn't want the same data duplicated across tables, because it creates the possibility for inconsistency.  He could reduce the number of tables by adding more columns, but he would limit himself by the number of columns added.  So, you guessed it, he makes more tables instead.  More or less, this process of finding the right place to put the right data is normalization, and usually it translates into "the more normalized it is, the more tables you have."
+
+With a normalized database, all the tables are related to each other by keys (a unique identifier for a record in the table).  Now sometimes tables can be related to seven, eight, nine other tables, and even more.  No worries though, relational databases have a fantastic querying language that can pull it all together for you.  
+
+* [[connections|Configuration Connections]]
