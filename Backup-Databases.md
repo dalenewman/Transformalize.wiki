@@ -55,7 +55,7 @@ The configuration for backing up all the "user" databases on a SQL Server is as 
 
 ###Running###
 
-Instead of a hard-coding a server and folder, I used place-holders.  I will pass them in via via URL parameters like this:
+Instead of a hard-coding a server and folder, I use SQL style `@parameters`. I pass them in via a query string like this:
 
 ```bash
 tfl.exe "full-backups.xml?Server=localhost\SQLEXPRESS&Folder=c:\SqlBackups"
