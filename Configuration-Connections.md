@@ -1,35 +1,67 @@
-* connections
-  * (common)
-    * name
-    * provider (sqlserver)
-    * start (1)
-    * end
-    * enabled (true)
-  * (database)
-    * connection-string
-    * database
-    * server (localhost)
-    * user
-    * password
-    * port
-    * compatibility-level
-    * batch-size (500)
-  * (file and/or folder)
-    * file
-    * folder
-    * error-mode
-      * ThrowException
-      * SaveAndContinue (default)
-      * IgnoreAndContinue
-    * delimiter
-    * search-pattern
-    * search-option
-      * AllDirectories
-      * TopDirectoryOnly (default)
-    * line-delimiter
+Connections are external resource like databases and files.  They are used throughout the process.
+
+####Common Attributes####
+
+```xml
+<add name="input" provider="sqlserver" enabled="true" />
+```
+
++ **Name** things what you want, but I would recommend **input** and an **output** when that's all you have. The default name of an entities' connection is **input**, and an **output** is required.
++ **Provider** can be sqlserver (default), file, folder, internal, mysql, postgresql, elasticsearch, console, log, html, and mail.
+
+####Database Attributes####
+
+```xml
+<add name="input"
+     provider="sqlserver"
+     connection-string=""
+     batch-size="500"
+ />
+```
+or
+```xml
+<add name="input"
+     provider="sqlserver"
+     server="localhost"
+     database=""
+     user=""
+     password=""
+     port=""
+     batch-size="500"
+/>
+```
+
+####File Attributes####
+
+```xml
+<add name="input"
+     provider="file"
+     file=""
+     delimiter=","
+/>
+```
+
+####Folder Attributes####
+
+```xml
+<add name=""
+     provider="folder"
+     delimiter=","
+     error-mode="SaveAndContinue"
+     search-pattern="*.*"
+     search-option="TopDirectoryOnly" 
+/>
+```
+
+* error-mode
+  * ThrowException
+  * SaveAndContinue (default)
+  * IgnoreAndContinue
+
+* search-option
+  * AllDirectories
+  * TopDirectoryOnly (default)
+
+
   * (mail)
-    * server (aka host, an smtp server)
-    * port (usually 25)
-    * user
-    * password
     * enable-ssl
