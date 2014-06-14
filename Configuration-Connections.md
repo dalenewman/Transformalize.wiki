@@ -55,8 +55,8 @@ or
 />
 ```
 
-**Error Modes** are `ThrowException`, `SaveAndContinue` (default), or `IgnoreAndContinue`.
-**Search Option** are `AllDirectories`, or `TopDirectoryOnly` (default).
++ **Error Modes** are `ThrowException`, `SaveAndContinue` (default), or `IgnoreAndContinue`.
++ **Search Option** are `AllDirectories`, or `TopDirectoryOnly` (default).
 
 ####Mail Properties####
 
