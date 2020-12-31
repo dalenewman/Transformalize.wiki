@@ -6,7 +6,7 @@ To keep your development platform clean, run [SQL Server](https://www.microsoft.
 
 Once it's running, use a client of your choice to create the Northwind database.  You can find the script and links to clients [here](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/northwind-pubs).
 
-There's a potential problem with the script.  It is full of "GO" commands.  This is fine if you're using SQL Server specific clients, but incompatible with my [HeidiSQL](https://www.heidisql.com) client.  So, I used a regular expression to replace every `GO` with a semicolon (e.g. `^[Gg][Oo]`).
+There's a potential problem with the script.  It is full of `GO` commands.  This is fine if you're using SQL Server specific clients, but incompatible with my [HeidiSQL](https://www.heidisql.com) client.  So, I used a regular expression to replace every `GO` with a semicolon (e.g. `^[Gg][Oo]`).
 
 If all goes well, the script will create and populate a database named Northwind.  If it did, you are ready to follow along on the Transformalize [ReadMe](https://github.com/dalenewman/Transformalize/blob/master/README.md).  
 
