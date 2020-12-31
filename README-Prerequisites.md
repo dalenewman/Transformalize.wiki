@@ -1,6 +1,6 @@
 ## Setup SQL Server
 
-To keep your machine squeaky clean, run SQL Server in [Docker](https://www.docker.com).
+To keep your development platform clean, run SQL Server in [Docker](https://www.docker.com).  Here is the command I used:
 
 `docker run --name sqlserver -e ACCEPT_EULA=Y -e SA_PASSWORD=Secret1! -p 1433:1433 -d mcr.microsoft.com/mssql/server:2017-latest`
 
