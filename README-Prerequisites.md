@@ -1,4 +1,12 @@
-To keep your development platform clean, run [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-2017) and [PostgreSQL](https://www.postgresql.org) in [Docker](https://www.docker.com).  Setup these two RDBMS, and you'll be ready to follow along on the Transformalize [ReadMe](https://github.com/dalenewman/Transformalize/blob/master/README.md).
+To keep your development platform clean, run this stuff with [Docker](https://www.docker.com).
+
+- [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-2017)
+- [PostgreSQL](https://www.postgresql.org)
+- [Elasticsearch](https://www.elastic.co/elasticsearch)
+- [Kibana](https://www.elastic.co/kibana)
+- [OrchardCore.Transformalize](https://github.com/dalenewman/OrchardCore.Transformalize)
+
+Setup as needed for following along with the Transformalize [ReadMe](https://github.com/dalenewman/Transformalize/blob/master/README.md).
 
 ## Setup SQL Server
 
