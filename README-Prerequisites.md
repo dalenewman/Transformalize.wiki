@@ -23,6 +23,18 @@ MIN_DEFAULT_PASSWORD=Secret1! dpage/pgadmin4
 ```
 Use pgAdmin to create a database named *TflNorthwind* (e.g. `CREATE DATABASE TflNorthwind;`).
 
+## Setup Elasticsearch and Kibana
+
+Here's are the commands I used:
+
+```
+docker network create elk
+docker run -d --name elasticsearch --net elk -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" elasticsearch:7.9.3
+docker run -d --name kibana --net elk -p 5601:5601 kibana:7.9.3
+```
+
+Once they're running, you should find Elasticsearch at [http://localhost:9200](http://localhost:9200) and Kibana at [http://localhost:5601](http://localhost:5601).
+
 
 
 
