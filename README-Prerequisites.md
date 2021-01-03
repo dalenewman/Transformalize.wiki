@@ -35,6 +35,11 @@ docker run -d --name kibana --net elk -p 5601:5601 kibana:7.9.3
 
 Once they're running, you should find Elasticsearch at [http://localhost:9200](http://localhost:9200) and Kibana at [http://localhost:5601](http://localhost:5601).
 
+## Setup Orchard Core with Transformalize
+
+`docker run -d --name orchardcore -p 8081:80 -dalenewman/site`
+
+The should start off at the setup page.  To set it up quickly, choose SQLite.  Once logged in, enable the Transformalize feature.
 
 
 
