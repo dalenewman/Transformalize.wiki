@@ -21,7 +21,7 @@ docker run --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=Secret1! -d postgre
 docker run --name pgadmin -p 8080:80 -d -e PGADMIN_DEFAULT_EMAIL=dalenewman@gmail.com -e PGAD
 MIN_DEFAULT_PASSWORD=Secret1! dpage/pgadmin4
 ```
-Use pgAdmin to create a database named *TflNorthwind* (e.g. CREATE DATABASE TflNorthwind;).
+Use pgAdmin to create a database named *TflNorthwind* (e.g. `CREATE DATABASE TflNorthwind;`).
 
 
 
