@@ -45,7 +45,7 @@ Once they're running, you should find Elasticsearch at [http://localhost:9200](h
 
 ## Setup Orchard Core with Transformalize
 
-`docker run -d --name orchardcore -p 8081:80 dalenewman/site`
+`docker run -d --name orchardcore -p 8081:80 dalenewman/transformalize.orchard`
 
 The should start off at the setup page.  To set it up quickly, choose SQLite.  Once logged in, enable the Transformalize feature.
 
