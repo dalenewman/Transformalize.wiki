@@ -1,13 +1,17 @@
 This was tested on an Ubuntu image / Docker container:
 
 ```bash
+cd ~
 apt update && apt upgrade
 apt install wget unzip
-cd ~/usr/bin
 wget https://github.com/dalenewman/Transformalize/releases/download/v0.8.30-beta/linux-x64-tfl.zip
 unzip linux-x64-tfl.zip
 chmod +x ./tfl
+sudo cp ./tfl /usr/local/bin
+tfl --version
 ```
+
+Now you should be able to run `tfl`
 
 If it throws an error in regards to internationalization, your distro doesn't this library that .NET Core 3.1 depends on:
 
