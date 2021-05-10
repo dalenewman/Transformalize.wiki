@@ -13,7 +13,7 @@ tfl --version
 
 Now you should be able to run `tfl`
 
-If it throws an error in regards to internationalization, your distro doesn't this library that .NET Core 3.1 depends on:
+If it throws an error in regards to internationalization, you'll need to install this:
 
 ```bash
 wget http://ftp.us.debian.org/debian/pool/main/i/icu/libicu57_57.1-6+deb9u4_amd64.deb
