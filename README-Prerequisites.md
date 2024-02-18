@@ -1,12 +1,15 @@
-To keep your development platform clean, run this stuff with [Docker](https://www.docker.com).
-
-- [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-2017)
-- [PostgreSQL](https://www.postgresql.org)
-- [Elasticsearch](https://www.elastic.co/elasticsearch)
-- [Kibana](https://www.elastic.co/kibana)
-- [OrchardCore.Transformalize](https://github.com/dalenewman/OrchardCore.Transformalize)
-
 Setup as needed for following along with the Transformalize [ReadMe](https://github.com/dalenewman/Transformalize/blob/master/README.md).
+
+## Transformalize
+Run Transformalize CLI with Docker. Because you don't want to type the full docker command every time, create a function like this:
+
+```bash
+tfl () {
+    docker run -it --rm -v "$(pwd)":"$(pwd)" -w "$(pwd)" dalenewman/transformalize.cli:latest "$@"
+}
+```
+
+☝🏼 Test the above by running `tfl --version`
 
 ## Setup SQL Server
 
@@ -16,7 +19,7 @@ Here is the command I used:
 
 Once it's running, use a client of your choice to create the Northwind database.  You can find the script and links to clients [here](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/northwind-pubs).
 
-There's a potential problem with the script.  It is full of `GO` commands.  This is fine if you're using SQL Server specific clients, but incompatible with [HeidiSQL](https://www.heidisql.com).  So, I used a regular expression to replace every `GO` with a semicolon (e.g. `^[Gg][Oo]`).
+The SQL script may be full of `GO` commands.  This is fine if you're using SQL Server Management Studio, but not fine if you're using something like [Beekeeper Studio](https://www.beekeeperstudio.io).  You may need to replace the `GO` with semicolon (e.g. `^[Gg][Oo]`).
 
 If all goes well, the script will create and populate a database named Northwind.
 
@@ -45,7 +48,7 @@ Once they're running, you should find Elasticsearch at [http://localhost:9200](h
 
 ## Setup Orchard Core with Transformalize
 
-`docker run -d --name orchardcore -p 8081:80 dalenewman/transformalize.orchard`
+`docker run -d --name orchardcore -p 8081:8080 dalenewman/transformalize.orchard:latest`
 
 The should start off at the setup page.  To set it up quickly, choose SQLite.  Once logged in, enable the Transformalize feature.
 
