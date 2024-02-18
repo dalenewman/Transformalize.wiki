@@ -1,7 +1,7 @@
 Setup as needed for following along with the Transformalize [ReadMe](https://github.com/dalenewman/Transformalize/blob/master/README.md).
 
 ## Transformalize
-Run Transformalize CLI with Docker. Because you don't want to type the full docker command every time, create a function like this:
+Run Transformalize CLI with Docker. Create a bash function like this:
 
 ```bash
 tfl () {
