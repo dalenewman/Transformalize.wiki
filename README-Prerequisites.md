@@ -4,8 +4,12 @@ Setup as needed for following along with the Transformalize [ReadMe](https://git
 Run Transformalize CLI with Docker. Create a bash function like this:
 
 ```bash
-tfl () {
-    docker run -it --rm -v "$(pwd)":"$(pwd)" -w "$(pwd)" dalenewman/transformalize.cli:latest "$@"
+function tfl {
+  local tty_flags=()
+  if [[ -t 0 && -t 1 ]]; then
+    tty_flags=(-it)
+  fi
+  docker run "${tty_flags[@]}" --rm -v "$(pwd)":"$(pwd)" -w "$(pwd)" ghcr.io/dalenewman/transformalize.cli:latest "$@"
 }
 ```
 
