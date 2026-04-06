@@ -9,7 +9,7 @@ function tfl {
   if [[ -t 0 && -t 1 ]]; then
     tty_flags=(-it)
   fi
-  docker run "${tty_flags[@]}" --rm -v "$(pwd)":"$(pwd)" -w "$(pwd)" ghcr.io/dalenewman/transformalize.cli:latest "$@"
+  docker run "${tty_flags[@]}" --rm -v "$(pwd)":/work -w /work ghcr.io/dalenewman/transformalize.cli:latest "$@"
 }
 ```
 
